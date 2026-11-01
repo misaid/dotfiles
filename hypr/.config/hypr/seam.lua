@@ -3,9 +3,9 @@
 -- Based on examples/seam.lua from the hypr-seam plugin repo
 -- (/home/archmo/Projects/hypr-seam, on main). Required from hyprland.lua
 -- via `require("seam")`, so this file is live. The plugin .so itself is
--- loaded at startup from autostart.lua (a local build, not yet released
--- via hyprpm) -- that load must happen before this file's hl.config() call
--- runs, or these keys won't be registered yet.
+-- loaded at startup from autostart.lua via `hyprpm reload -n` -- that load
+-- must happen before this file's hl.config() call runs, or these keys
+-- won't be registered yet.
 --
 -- Requires `decoration.rounding = 0` in your Hyprland config: this plugin
 -- fully replaces native corner rendering, so leaving native rounding on
@@ -19,6 +19,8 @@ hl.config({
 			-- have its own rounding_* override below. This is the radius
 			-- windows render at when the seam effect isn't flattening them.
 			rounding = 22,
+			round_borders = true,
+			round_shadows = true,
 
 			-- Per-corner base radius overrides. Each one falls back to
 			-- `rounding` above when left unset, so you only need to set the

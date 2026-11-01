@@ -4,30 +4,45 @@ local menu = "caelestia shell drawers toggle launcher"
 local browser = "uwsm app -- app.zen_browser.zen"
 local main_mod = "SUPER"
 
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  LAUNCHERS & APPS                          ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.bind(main_mod .. " + Q", hl.dsp.exec_cmd(terminal))
-hl.bind(main_mod .. " + W", hl.dsp.window.close())
 hl.bind(main_mod .. " + F", hl.dsp.exec_cmd(browser))
-hl.bind(main_mod .. " + M", hl.dsp.exit())
 hl.bind(main_mod .. " + E", hl.dsp.exec_cmd(file_manager))
-hl.bind(main_mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(main_mod .. " + T", hl.dsp.exec_cmd("caelestia emoji -p"))
+hl.bind(main_mod .. " + N", hl.dsp.exec_cmd("uwsm app -- nwg-drawer"))
 hl.bind(main_mod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind("SUPER + SHIFT + space", hl.dsp.exec_cmd("ulauncher-toggle"))
-hl.bind("SUPER + SHIFT + Z", hl.dsp.window.pseudo())
-hl.bind("SUPER + SHIFT  + J", hl.dsp.layout("togglesplit"))
-hl.bind(main_mod .. " + X", hl.dsp.exec_cmd("grimblast copy area"))
+hl.bind(main_mod .. " + T", hl.dsp.exec_cmd("caelestia emoji -p"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("kitty --class clipse -e clipse"))
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("/home/archmo/Scripts/caffeine.zsh"))
-hl.bind(main_mod .. " + N", hl.dsp.exec_cmd("uwsm app -- nwg-drawer"))
+hl.bind(main_mod .. " + U", hl.dsp.exec_cmd("uwsm app -- sunshine"))
+
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  SESSION & SYSTEM                          ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+hl.bind(main_mod .. " + M", hl.dsp.exit())
 hl.bind(main_mod .. " + G", hl.dsp.exec_cmd("caelestia shell lock lock"))
 hl.bind(
 	"SUPER + SHIFT + R",
 	hl.dsp.exec_cmd("sh -c 'pkill -f \"qs -c caelestia\"; sleep 1; uwsm app -- caelestia shell -d'")
 )
-hl.bind(main_mod .. " + U", hl.dsp.exec_cmd("uwsm app -- sunshine"))
+hl.bind(main_mod .. " + X", hl.dsp.exec_cmd("grimblast copy area"))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("/home/archmo/Scripts/caffeine.zsh"))
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd("zsh /home/archmo/.config/hypr/bluetooth-toggle.zsh"))
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("/home/archmo/Scripts/connect.zsh"))
 
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  WINDOW MANAGEMENT                         ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+hl.bind(main_mod .. " + W", hl.dsp.window.close())
+hl.bind(main_mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind("SUPER + SHIFT + Z", hl.dsp.window.pseudo())
+hl.bind("SUPER + SHIFT + J", hl.dsp.layout("togglesplit"))
+hl.bind("SUPER + SHIFT + M", hl.dsp.window.fullscreen({ mode = 1, action = "toggle" }))
+
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  FOCUS / MOVE / SWAP                       ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 local directions = {
 	H = "left",
 	L = "right",
@@ -41,14 +56,23 @@ for key, direction in pairs(directions) do
 	hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.swap({ direction = direction }))
 end
 
-hl.bind("SUPER + SHIFT + M", hl.dsp.window.fullscreen({ mode = 1, action = "toggle" }))
-
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  WORKSPACES                                ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 for workspace = 1, 10 do
 	local key = workspace % 10
 	hl.bind(main_mod .. " + " .. key, hl.dsp.focus({ workspace = workspace }))
 	hl.bind(main_mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }))
 end
 
+hl.bind(main_mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(main_mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(main_mod .. " + Right", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(main_mod .. " + Left", hl.dsp.focus({ workspace = "e-1" }))
+
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  SPECIAL WORKSPACES                        ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.bind(main_mod .. " + S", hl.dsp.workspace.toggle_special("spotify"))
 hl.bind(main_mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:spotify" }))
 hl.workspace_rule({
@@ -63,14 +87,20 @@ hl.workspace_rule({
 	on_created_empty = "md.obsidian.Obsidian",
 })
 
-hl.bind(main_mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(main_mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  MOUSE                                     ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.bind(main_mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  MEDIA & SCREEN                            ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+-- Volume
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { repeating = true })
 
+-- Per-player volume / play-pause / track skip
 for _, player in ipairs({ "spotify", "cider", "ncspot" }) do
 	hl.bind("XF86AudioMute", hl.dsp.exec_cmd("playerctl --player=" .. player .. " play-pause"), { locked = true })
 	hl.bind(main_mod .. " + XF86AudioRaiseVolume", hl.dsp.exec_cmd("playerctl --player=" .. player .. " volume 0.1+"), {
@@ -81,8 +111,26 @@ for _, player in ipairs({ "spotify", "cider", "ncspot" }) do
 		locked = true,
 		repeating = true,
 	})
+	-- SUPER + Left/Right already drive workspace focus, so track skip lives on SHIFT
+	hl.bind("SUPER + SHIFT + Left", hl.dsp.exec_cmd("playerctl --player=" .. player .. " previous"), { locked = true })
+	hl.bind("SUPER + SHIFT + Right", hl.dsp.exec_cmd("playerctl --player=" .. player .. " next"), { locked = true })
 end
 
+-- Screen temperature (lower Kelvin = warmer, higher = cooler)
+hl.bind(
+	"SUPER + SHIFT + XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd("hyprctl hyprsunset temperature -250"),
+	{ repeating = true }
+)
+hl.bind(
+	"SUPER + SHIFT + XF86AudioLowerVolume",
+	hl.dsp.exec_cmd("hyprctl hyprsunset temperature +250"),
+	{ repeating = true }
+)
+
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  SUBMAPS                                   ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.bind("SUPER + ALT + R", hl.dsp.submap("resize"))
 hl.define_submap("resize", "reset", function()
 	hl.bind("L", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })

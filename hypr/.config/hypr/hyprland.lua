@@ -29,7 +29,7 @@ hl.config({
 	decoration = {
 		rounding = 0, -- hypr-seam takes over corner rendering; its own default (22) matches this
 		shadow = {
-			enabled = false,
+			enabled = true,
 		},
 		blur = {
 			enabled = true,
