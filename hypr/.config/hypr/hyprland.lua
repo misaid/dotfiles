@@ -1,13 +1,16 @@
--- Hyprland 0.55+ Lua configuration.
--- The modules mirror the previous Hyprlang files so each area stays easy to edit.
-
-require("environment")
-require("monitor")
-require("windowrule")
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  MODULES                                   ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 require("autostart")
 require("bind")
+require("environment")
+require("monitor")
 require("seam")
+require("windowrule")
 
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  CORE CONFIG                               ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.config({
 	cursor = {
 		no_hardware_cursors = true,
@@ -29,13 +32,13 @@ hl.config({
 	decoration = {
 		rounding = 0, -- hypr-seam takes over corner rendering; its own default (22) matches this
 		shadow = {
-			enabled = true,
+			enabled = false,
 		},
 		blur = {
 			enabled = true,
-			size = 3,
+			size = 2,
 			passes = 2,
-			vibrancy = 0.1696,
+			variant = "kawase",
 		},
 	},
 
@@ -71,6 +74,9 @@ hl.config({
 	},
 })
 
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  ANIMATIONS                                ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.curve("myBezier", {
 	type = "bezier",
 	points = {
@@ -86,6 +92,9 @@ hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "defaul
 hl.animation({ leaf = "fade", enabled = true, speed = 7, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "default" })
 
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  DEVICES                                   ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.device({
 	name = "epic-mouse-v1",
 	sensitivity = -0.5,

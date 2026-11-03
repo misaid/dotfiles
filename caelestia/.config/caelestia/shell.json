@@ -500,7 +500,8 @@
         "useFahrenheitPerformance": false,
         "useTwelveHourClock": true,
         "visualiserBars": 45,
-        "weatherLocation": "53.5461, -113.4938"
+        "weatherLocation": "53.5461, -113.4938",
+        "weatherUnits": "Celsius"
     },
     "session": {
         "commands": {

@@ -1,17 +1,6 @@
--- hypr-seam config (Lua)
---
--- Based on examples/seam.lua from the hypr-seam plugin repo
--- (/home/archmo/Projects/hypr-seam, on main). Required from hyprland.lua
--- via `require("seam")`, so this file is live. The plugin .so itself is
--- loaded at startup from autostart.lua via `hyprpm reload -n` -- that load
--- must happen before this file's hl.config() call runs, or these keys
--- won't be registered yet.
---
--- Requires `decoration.rounding = 0` in your Hyprland config: this plugin
--- fully replaces native corner rendering, so leaving native rounding on
--- will double up with (or fight) hypr-seam's own rounding. Already set in
--- hyprland.lua.
-
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  SEAM PLUGIN                               ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.config({
 	plugin = {
 		seam = {
@@ -77,4 +66,4 @@ hl.config({
 	},
 })
 
-hl.plugin.seam.rule({ class = "^(kitty)$", rounding = { 4, 4, 22, 22 } })
+-- hl.plugin.seam.rule({ class = "^(kitty)$", rounding = { 4, 4, 22, 22 } })

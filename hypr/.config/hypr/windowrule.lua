@@ -1,3 +1,14 @@
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  WINDOW RULES                              ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+hl.window_rule({
+	name = "clipse",
+	match = { class = "^clipse$" },
+	float = true,
+	size = { 622, 652 },
+	stay_focused = true,
+})
+
 hl.window_rule({
 	name = "picture-in-picture",
 	match = { title = "(Picture-in-Picture)" },
@@ -10,17 +21,9 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "zathura-opacity",
-	match = { class = ".*^(org.pwmt.zathura)$" },
-	opacity = "0.9 0.9",
-})
-
-hl.window_rule({
-	name = "clipse",
-	match = { class = "^clipse$" },
-	float = true,
-	size = { 622, 652 },
-	stay_focused = true,
+	name = "suppress-maximize",
+	match = { class = ".*" },
+	suppress_event = "maximize",
 })
 
 hl.window_rule({
@@ -40,7 +43,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "suppress-maximize",
-	match = { class = ".*" },
-	suppress_event = "maximize",
+	name = "zathura-opacity",
+	match = { class = ".*^(org.pwmt.zathura)$" },
+	opacity = "0.9 0.9",
 })

@@ -73,19 +73,13 @@ hl.bind(main_mod .. " + Left", hl.dsp.focus({ workspace = "e-1" }))
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃  SPECIAL WORKSPACES                        ┃
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+-- Workspace rules and created-empty launchers for these live in monitor.lua
+-- alongside every other workspace rule.
 hl.bind(main_mod .. " + S", hl.dsp.workspace.toggle_special("spotify"))
 hl.bind(main_mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:spotify" }))
-hl.workspace_rule({
-	workspace = "special:spotify",
-	on_created_empty = "spotify-launcher",
-})
 
 hl.bind(main_mod .. " + O", hl.dsp.workspace.toggle_special("obsidian"))
 hl.bind(main_mod .. " + SHIFT + O", hl.dsp.window.move({ workspace = "special:obsidian" }))
-hl.workspace_rule({
-	workspace = "special:obsidian",
-	on_created_empty = "md.obsidian.Obsidian",
-})
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃  MOUSE                                     ┃

@@ -1,13 +1,19 @@
--- These three were legacy `exec` entries, so keep their reload-time behavior.
-hl.exec_cmd([[gsettings set org.gnome.desktop.interface gtk-theme "Breeze-Dark"]])
-hl.exec_cmd([[gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"]])
-hl.exec_cmd("uwsm app -- hypridle")
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  RELOAD-TIME EXEC                          ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  STARTUP EXEC (exec-once)                  ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 -- Legacy `exec-once` entries only run when the compositor starts.
+-- Order matters here (see inline notes below) -- do not alphabetize.
 hl.on("hyprland.start", function()
 	local commands = {
+		[[gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"]],
+		[[gsettings set org.gnome.desktop.interface gtk-theme "Breeze-Dark"]],
 		-- Loads every plugin enabled through hyprpm, including hypr-seam.
 		"hyprpm reload -n",
+		"uwsm app -- hypridle",
 		-- require("seam") in hyprland.lua runs during the initial config parse,
 		-- before this plugin load has had a chance to register its config
 		-- keys, so that first pass silently fails to apply seam.lua's values.
@@ -15,7 +21,7 @@ hl.on("hyprland.start", function()
 		-- applied for real (same delayed-start pattern as the EasyEffects
 		-- entry below).
 		"uwsm app -- hyprsunset",
-		"sh -c 'sleep 1 && hyprctl reload'",
+		-- "sh -c 'sleep 1 && hyprctl reload'",
 		"uwsm app -- nm-applet",
 		"uwsm app -- hyprctl setcursor BreezeX-RosePineDawn-Linux 24",
 		"uwsm app -- systemctl --user start plasma-polkit-agent",
@@ -32,9 +38,9 @@ hl.on("hyprland.start", function()
 		-- (Rust panic at src/main.rs:53). ~/Scripts/librepods (older build) works,
 		-- but only when Bluetooth is up -- it aborts if the adapter is down,
 		-- so skip the launch unless the adapter is powered.
-		"uwsm app -- sh -c 'sleep 20 && bluetoothctl show | grep -q \"Powered: yes\" && exec /home/archmo/Scripts/librepods --start-minimized'",
-		"hyprctl dispatch workspace 1",
+		-- "uwsm app -- sh -c 'sleep 20 && bluetoothctl show | grep -q \"Powered: yes\" && exec /home/archmo/Scripts/librepods --start-minimized'",
 		"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
+		"hyprctl dispatch workspace 1",
 	}
 
 	for _, command in ipairs(commands) do
