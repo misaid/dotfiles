@@ -1,5 +1,5 @@
-local terminal = "ghostty"
-local file_manager = "dolphin"
+local terminal = "uwsm app -- ghostty"
+local file_manager = "uwsm app -- dolphin"
 local menu = "caelestia shell drawers toggle launcher"
 local browser = "uwsm app -- app.zen_browser.zen"
 local main_mod = "SUPER"
@@ -14,8 +14,7 @@ hl.bind(main_mod .. " + N", hl.dsp.exec_cmd("uwsm app -- nwg-drawer"))
 hl.bind(main_mod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind("SUPER + SHIFT + space", hl.dsp.exec_cmd("ulauncher-toggle"))
 hl.bind(main_mod .. " + T", hl.dsp.exec_cmd("caelestia emoji -p"))
-hl.bind("SUPER + C", hl.dsp.exec_cmd("kitty --class clipse -e clipse"))
-hl.bind(main_mod .. " + U", hl.dsp.exec_cmd("uwsm app -- sunshine"))
+hl.bind("SUPER + C", hl.dsp.exec_cmd("uwsm app -- kitty --class clipse -e clipse"))
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃  SESSION & SYSTEM                          ┃
@@ -97,6 +96,8 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
 -- Per-player volume / play-pause / track skip
 for _, player in ipairs({ "spotify", "cider", "ncspot" }) do
 	hl.bind("XF86AudioMute", hl.dsp.exec_cmd("playerctl --player=" .. player .. " play-pause"), { locked = true })
+	hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl --player=" .. player .. " play-pause"), { locked = true })
+	hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl --player=" .. player .. " play-pause"), { locked = true })
 	hl.bind(main_mod .. " + XF86AudioRaiseVolume", hl.dsp.exec_cmd("playerctl --player=" .. player .. " volume 0.1+"), {
 		locked = true,
 		repeating = true,
@@ -106,6 +107,8 @@ for _, player in ipairs({ "spotify", "cider", "ncspot" }) do
 		repeating = true,
 	})
 	-- SUPER + Left/Right already drive workspace focus, so track skip lives on SHIFT
+	hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl --player=" .. player .. " previous"), { locked = true })
+	hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl --player=" .. player .. " next"), { locked = true })
 	hl.bind("SUPER + SHIFT + Left", hl.dsp.exec_cmd("playerctl --player=" .. player .. " previous"), { locked = true })
 	hl.bind("SUPER + SHIFT + Right", hl.dsp.exec_cmd("playerctl --player=" .. player .. " next"), { locked = true })
 end

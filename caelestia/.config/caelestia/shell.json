@@ -566,7 +566,7 @@
                 "id": "dnd"
             },
             {
-                "enabled": false,
+                "enabled": true,
                 "id": "vpn"
             }
         ],
@@ -587,18 +587,8 @@
         "vpn": {
             "enabled": false,
             "provider": [
-                {
-                    "connectCmd": [
-                    ],
-                    "disconnectCmd": [
-                    ],
-                    "displayName": "",
-                    "id": "vpn-mt3l0dhq-4q5s6",
-                    "interface": "",
-                    "name": ""
-                }
             ],
-            "selectedProvider": "vpn-mt3l0dhq-4q5s6"
+            "selectedProvider": ""
         }
     }
 }

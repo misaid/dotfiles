@@ -46,12 +46,14 @@ hl.config({
 			animate = true,
 
 			-- Duration, in milliseconds, of that easing transition.
-			animation_speed = 300,
+			animation_speed = 1000,
 
 			-- Name of a bezier curve already registered via hl.curve(...)
 			-- (or a `bezier =` line in a plain .conf config) to drive the
-			-- easing above. "default" is Hyprland's built-in curve.
-			animation_curve = "default",
+			-- easing above. Driven by the "myBezier" overshoot curve
+			-- defined in hyprland.lua so corners snap-settle instead of
+			-- easing flatly.
+			animation_curve = "myBezier",
 
 			-- Off by default. Some GPU-accelerated apps (Firefox, Zen
 			-- Browser) draw their whole window into a covering subsurface
@@ -65,5 +67,8 @@ hl.config({
 		},
 	},
 })
-
--- hl.plugin.seam.rule({ class = "^(kitty)$", rounding = { 4, 4, 22, 22 } })
+-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+-- ┃  SEAM RULES (per-workspace personalities)  ┃
+-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+-- Special workspaces: seam on, standard rounding.
+hl.plugin.seam.rule({ workspace = { 4, 5, "special:spotify", "special:obsidian" }, seam = false })

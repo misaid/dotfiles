@@ -57,11 +57,15 @@ hl.workspace_rule({ workspace = "special:spotify" })
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 -- on_created_empty is deprecated; launch into a workspace the first time it's
 -- created empty via the workspace.created event instead.
+-- Always launch via `uwsm app --` so apps get their own systemd scope instead of
+-- inheriting the compositor's cgroup. Otherwise an OOM kill of one of these
+-- apps counts against wayland-wm@ and (with OOMPolicy=stop) takes the whole
+-- session down with it.
 local created_empty_launchers = {
-	["5"] = "thunderbird",
-	["6"] = "btop",
-	["special:obsidian"] = "md.obsidian.Obsidian",
-	["special:spotify"] = "spotify-launcher",
+	["5"] = "uwsm app -- thunderbird",
+	["6"] = "uwsm app -- btop",
+	["special:obsidian"] = "uwsm app -- md.obsidian.Obsidian",
+	["special:spotify"] = "uwsm app -- spotify-launcher",
 }
 hl.on("workspace.created", function(ws)
 	local launcher = created_empty_launchers[ws.name]

@@ -47,3 +47,9 @@ hl.window_rule({
 	match = { class = ".*^(org.pwmt.zathura)$" },
 	opacity = "0.9 0.9",
 })
+
+hl.window_rule({
+	name = "t3code-opacity",
+	match = { class = "^com\\.t3tools\\.T3Code$" },
+	opacity = "0.85 0.85",
+})

@@ -40,6 +40,7 @@ hl.on("hyprland.start", function()
 		-- so skip the launch unless the adapter is powered.
 		-- "uwsm app -- sh -c 'sleep 20 && bluetoothctl show | grep -q \"Powered: yes\" && exec /home/archmo/Scripts/librepods --start-minimized'",
 		"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
+		"uwsm app -- sunshine",
 		"hyprctl dispatch workspace 1",
 	}
 
