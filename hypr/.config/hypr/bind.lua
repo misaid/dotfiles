@@ -135,3 +135,10 @@ hl.define_submap("resize", "reset", function()
 	hl.bind("K", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
 	hl.bind("J", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
 end)
+
+-- Pass every key (Super included) to a focused VM. Super+F12 toggles.
+-- Needed when the VM runs its own Hyprland under this one.
+hl.bind("SUPER + F12", hl.dsp.submap("vm"))
+hl.define_submap("vm", "reset", function()
+	hl.bind("SUPER + F12", hl.dsp.submap("reset"))
+end)

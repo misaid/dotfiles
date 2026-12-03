@@ -48,7 +48,7 @@ theme = Catppuccin Mocha
 font-family = JetBrainsMono Nerd Font
 # font-family = monospace
 font-size = 12
-command = TERM=xterm-256color /usr/bin/zsh
+command = TERM=xterm-256color zsh
 confirm-close-surface = false
 # custom-shader = ./shaders/starfield-colors.glsl
 gtk-single-instance = false
