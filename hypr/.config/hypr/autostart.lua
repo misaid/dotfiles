@@ -11,8 +11,10 @@ hl.on("hyprland.start", function()
 	local commands = {
 		[[gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"]],
 		[[gsettings set org.gnome.desktop.interface gtk-theme "Breeze-Dark"]],
-		-- Loads every plugin enabled through hyprpm, including hypr-seam.
-		"hyprpm reload -n",
+		-- Loads every plugin enabled through hyprpm, including hypr-seam. Skipped on
+		-- NixOS, which has no hyprpm headers (hyprpm update can't work there) and
+		-- loads hypr-seam from a user service instead.
+		[[sh -c '[ -e /etc/NIXOS ] || hyprpm reload -n']],
 		"uwsm app -- hypridle",
 		-- require("seam") in hyprland.lua runs during the initial config parse,
 		-- before this plugin load has had a chance to register its config
