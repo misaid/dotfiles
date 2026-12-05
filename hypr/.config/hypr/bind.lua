@@ -3,6 +3,7 @@ local file_manager = "uwsm app -- dolphin"
 local menu = "caelestia shell drawers toggle launcher"
 local browser = "uwsm app -- app.zen_browser.zen"
 local main_mod = "SUPER"
+local home = os.getenv("HOME") -- not /home/<user>: the same config runs on several machines
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃  LAUNCHERS & APPS                          ┃
@@ -26,9 +27,9 @@ hl.bind(
 	hl.dsp.exec_cmd("sh -c 'pkill -f \"qs -c caelestia\"; sleep 1; uwsm app -- caelestia shell -d'")
 )
 hl.bind(main_mod .. " + X", hl.dsp.exec_cmd("grimblast copy area"))
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("/home/archmo/Scripts/caffeine.zsh"))
-hl.bind(main_mod .. " + B", hl.dsp.exec_cmd("zsh /home/archmo/.config/hypr/bluetooth-toggle.zsh"))
-hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("/home/archmo/Scripts/connect.zsh"))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd(home .. "/Scripts/caffeine.zsh"))
+hl.bind(main_mod .. " + B", hl.dsp.exec_cmd("zsh " .. home .. "/.config/hypr/bluetooth-toggle.zsh"))
+hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd(home .. "/Scripts/connect.zsh"))
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃  WINDOW MANAGEMENT                         ┃

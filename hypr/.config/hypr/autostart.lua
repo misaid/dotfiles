@@ -50,3 +50,9 @@ hl.on("hyprland.start", function()
 		hl.exec_cmd(command)
 	end
 end)
+
+hl.on("hyprland.start", function()
+	hl.exec_cmd("uwsm app -- google-chrome-stable", { workspace = "7 silent" })
+	hl.exec_cmd("uwsm app -- thunderbird", { workspace = "5 silent" })
+	hl.exec_cmd("uwsm app -- ghostty -e btop", { workspace = "6 silent" })
+end)
