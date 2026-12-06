@@ -12,6 +12,7 @@ export EDITOR="nvim"
 export OPENAI_API_KEY=""
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
+export WALLPAPER_PATH="~/Pictures/Wallpapers"
 # . "/home/archmo/.deno/env"
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
