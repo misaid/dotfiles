@@ -5,15 +5,15 @@ colors:
   title: cyan
 default_hour: 9
 default_minute: 0
-editor: ''
+editor: ""
 encrypt: false
 highlight: true
-indent_character: '|'
+indent_character: "|"
 journals:
   default:
-    journal: /home/archmo/mothesyncer/jrnl/journal.txt
+    journal: ~/mothesyncer/jrnl/journal.txt
 linewrap: 79
-tagsymbols: '#@'
+tagsymbols: "#@"
 template: false
-timeformat: '%F %r'
+timeformat: "%F %r"
 version: v4.3
