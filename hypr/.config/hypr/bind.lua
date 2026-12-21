@@ -1,6 +1,6 @@
 local terminal = "uwsm app -- ghostty"
 local file_manager = "uwsm app -- dolphin"
-local menu = "caelestia shell drawers toggle launcher"
+local menu = "caelestia shell ipc drawers toggle launcher"
 local browser = "uwsm app -- app.zen_browser.zen"
 local main_mod = "SUPER"
 local home = os.getenv("HOME") -- not /home/<user>: the same config runs on several machines
@@ -14,17 +14,17 @@ hl.bind(main_mod .. " + E", hl.dsp.exec_cmd(file_manager))
 hl.bind(main_mod .. " + N", hl.dsp.exec_cmd("uwsm app -- nwg-drawer"))
 hl.bind(main_mod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind("SUPER + SHIFT + space", hl.dsp.exec_cmd("ulauncher-toggle"))
-hl.bind(main_mod .. " + T", hl.dsp.exec_cmd("caelestia emoji -p"))
+hl.bind(main_mod .. " + T", hl.dsp.exec_cmd("caelestia emoji pick"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("uwsm app -- kitty --class clipse -e clipse"))
 
 -- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 -- ┃  SESSION & SYSTEM                          ┃
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.bind(main_mod .. " + M", hl.dsp.exit())
-hl.bind(main_mod .. " + G", hl.dsp.exec_cmd("caelestia shell lock lock"))
+hl.bind(main_mod .. " + G", hl.dsp.exec_cmd("caelestia shell ipc lock lock"))
 hl.bind(
 	"SUPER + SHIFT + R",
-	hl.dsp.exec_cmd("sh -c 'pkill -f \"qs -c caelestia\"; sleep 1; uwsm app -- caelestia shell -d'")
+	hl.dsp.exec_cmd("caelestia shell restart")
 )
 hl.bind(main_mod .. " + X", hl.dsp.exec_cmd("grimblast copy area"))
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd(home .. "/Scripts/caffeine.zsh"))

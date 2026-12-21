@@ -27,7 +27,7 @@ hl.on("hyprland.start", function()
 		"uwsm app -- nm-applet",
 		"uwsm app -- hyprctl setcursor BreezeX-RosePineDawn-Linux 24",
 		"uwsm app -- systemctl --user start plasma-polkit-agent",
-		"uwsm app -- caelestia shell -d",
+		"uwsm app -- caelestia shell start -d",
 		-- EasyEffects 8.x Qt has a native tray icon, but it only shows if the
 		-- StatusNotifierWatcher host (caelestia) is already up. Delay start so
 		-- QSystemTrayIcon::isSystemTrayAvailable() is true. --service-mode

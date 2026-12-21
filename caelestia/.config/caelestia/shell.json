@@ -143,7 +143,9 @@
     "tray": {
       "background": false,
       "compact": true,
-      "hiddenIcons": ["Spotify"],
+      "hiddenIcons": [
+        "Spotify"
+      ],
       "iconSubs": [],
       "recolour": false
     },
@@ -156,7 +158,6 @@
       "maxWindowIcons": 0,
       "occupiedBg": false,
       "occupiedLabel": "󰮯",
-      "perMonitorWorkspaces": true,
       "showWindows": true,
       "showWindowsOnSpecialWorkspaces": true,
       "shown": 5,
@@ -194,10 +195,18 @@
   },
   "general": {
     "apps": {
-      "audio": ["pavucontrol"],
-      "explorer": ["dolphin"],
-      "playback": ["mpv"],
-      "terminal": ["kitty"]
+      "audio": [
+        "pavucontrol"
+      ],
+      "explorer": [
+        "dolphin"
+      ],
+      "playback": [
+        "mpv"
+      ],
+      "terminal": [
+        "kitty"
+      ]
     },
     "battery": {
       "criticalLevel": 3,
@@ -262,7 +271,10 @@
     "actionPrefix": ">",
     "actions": [
       {
-        "command": ["autocomplete", "calc"],
+        "command": [
+          "autocomplete",
+          "calc"
+        ],
         "dangerous": false,
         "description": "Do simple math equations (powered by Qalc)",
         "enabled": true,
@@ -270,7 +282,10 @@
         "name": "Calculator"
       },
       {
-        "command": ["autocomplete", "scheme"],
+        "command": [
+          "autocomplete",
+          "scheme"
+        ],
         "dangerous": false,
         "description": "Change the current colour scheme",
         "enabled": true,
@@ -278,7 +293,10 @@
         "name": "Scheme"
       },
       {
-        "command": ["autocomplete", "wallpaper"],
+        "command": [
+          "autocomplete",
+          "wallpaper"
+        ],
         "dangerous": false,
         "description": "Change the current wallpaper",
         "enabled": true,
@@ -286,15 +304,10 @@
         "name": "Wallpaper"
       },
       {
-        "command": ["autocomplete", "variant"],
-        "dangerous": false,
-        "description": "Change the current scheme variant",
-        "enabled": true,
-        "icon": "colors",
-        "name": "Variant"
-      },
-      {
-        "command": ["autocomplete", "transparency"],
+        "command": [
+          "autocomplete",
+          "transparency"
+        ],
         "dangerous": false,
         "description": "Change shell transparency",
         "enabled": false,
@@ -302,7 +315,11 @@
         "name": "Transparency"
       },
       {
-        "command": ["caelestia", "wallpaper", "-r"],
+        "command": [
+          "ipc",
+          "wallpaper",
+          "random"
+        ],
         "dangerous": false,
         "description": "Switch to a random wallpaper",
         "enabled": true,
@@ -310,7 +327,10 @@
         "name": "Random"
       },
       {
-        "command": ["setMode", "light"],
+        "command": [
+          "setMode",
+          "light"
+        ],
         "dangerous": false,
         "description": "Change the scheme to light mode",
         "enabled": true,
@@ -318,7 +338,10 @@
         "name": "Light"
       },
       {
-        "command": ["setMode", "dark"],
+        "command": [
+          "setMode",
+          "dark"
+        ],
         "dangerous": false,
         "description": "Change the scheme to dark mode",
         "enabled": true,
@@ -326,7 +349,10 @@
         "name": "Dark"
       },
       {
-        "command": ["systemctl", "poweroff"],
+        "command": [
+          "systemctl",
+          "poweroff"
+        ],
         "dangerous": true,
         "description": "Shutdown the system",
         "enabled": true,
@@ -334,7 +360,10 @@
         "name": "Shutdown"
       },
       {
-        "command": ["systemctl", "reboot"],
+        "command": [
+          "systemctl",
+          "reboot"
+        ],
         "dangerous": true,
         "description": "Reboot the system",
         "enabled": true,
@@ -342,7 +371,11 @@
         "name": "Reboot"
       },
       {
-        "command": ["loginctl", "terminate-user", ""],
+        "command": [
+          "loginctl",
+          "terminate-user",
+          ""
+        ],
         "dangerous": true,
         "description": "Log out of the current session",
         "enabled": true,
@@ -350,7 +383,10 @@
         "name": "Logout"
       },
       {
-        "command": ["loginctl", "lock-session"],
+        "command": [
+          "loginctl",
+          "lock-session"
+        ],
         "dangerous": false,
         "description": "Lock the current session",
         "enabled": true,
@@ -358,7 +394,10 @@
         "name": "Lock"
       },
       {
-        "command": ["systemctl", "suspend-then-hibernate"],
+        "command": [
+          "systemctl",
+          "suspend-then-hibernate"
+        ],
         "dangerous": false,
         "description": "Suspend then hibernate",
         "enabled": true,
@@ -366,7 +405,11 @@
         "name": "Sleep"
       },
       {
-        "command": ["caelestia", "shell", "controlCenter", "open"],
+        "command": [
+          "ipc",
+          "nexus",
+          "open"
+        ],
         "dangerous": false,
         "description": "Configure the shell",
         "enabled": true,
@@ -387,7 +430,6 @@
       "actions": true,
       "apps": true,
       "schemes": true,
-      "variants": true,
       "wallpapers": true
     },
     "vimKeybinds": true
@@ -417,14 +459,12 @@
   "paths": {
     "lyricsDir": "~/Music/lyrics/",
     "mediaGif": "root:/assets/bongocat.gif",
-    "sessionGif": "~/Pictures/kurukuru.gif",
-    "wallpaperDir": "~/Pictures/Wallpapers"
+    "sessionGif": "~/Pictures/kurukuru.gif"
   },
   "services": {
     "audioIncrement": 0.05,
     "brightnessIncrement": 0.1,
     "defaultPlayer": "Spotify",
-    "gpuType": "",
     "lyricsBackend": "Auto",
     "maxVolume": 1,
     "playerAliases": [
@@ -434,20 +474,29 @@
       }
     ],
     "sensorUnits": "Celsius",
-    "smartScheme": true,
-    "useFahrenheit": false,
-    "useFahrenheitPerformance": false,
-    "useTwelveHourClock": true,
     "visualiserBars": 45,
     "weatherLocation": "53.5461, -113.4938",
     "weatherUnits": "Celsius"
   },
   "session": {
     "commands": {
-      "hibernate": ["systemctl", "hibernate"],
-      "logout": ["loginctl", "terminate-user", ""],
-      "reboot": ["systemctl", "reboot"],
-      "shutdown": ["systemctl", "poweroff"]
+      "hibernate": [
+        "systemctl",
+        "hibernate"
+      ],
+      "logout": [
+        "loginctl",
+        "terminate-user",
+        ""
+      ],
+      "reboot": [
+        "systemctl",
+        "reboot"
+      ],
+      "shutdown": [
+        "systemctl",
+        "poweroff"
+      ]
     },
     "dragThreshold": 30,
     "enabled": true,

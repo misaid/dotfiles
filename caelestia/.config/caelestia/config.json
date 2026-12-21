@@ -1,0 +1,21 @@
+{
+  "theme": {
+    "enableTerm": false,
+    "enableHypr": true,
+    "enableDiscord": false,
+    "enableSpicetify": false,
+    "enableFuzzel": false,
+    "enableBtop": false,
+    "enableGtk": false,
+    "enableQt": false
+  },
+  "paths": {
+    "wallpapersDir": "~/Pictures/Wallpapers"
+  },
+  "scheme": {
+    "smart": {
+      "mode": true,
+      "flavour": true
+    }
+  }
+}
