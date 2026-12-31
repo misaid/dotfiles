@@ -1,13 +1,21 @@
 {
   "theme": {
-    "enableTerm": false,
+    "enableTerm": true,
     "enableHypr": true,
-    "enableDiscord": false,
-    "enableSpicetify": false,
-    "enableFuzzel": false,
-    "enableBtop": false,
-    "enableGtk": false,
-    "enableQt": false
+    "enableDiscord": true,
+    "enableSpicetify": true,
+    "enablePandora": true,
+    "enableFuzzel": true,
+    "enableBtop": true,
+    "enableNvtop": true,
+    "enableHtop": true,
+    "enableGtk": true,
+    "enableQt": true,
+    "enableWarp": true,
+    "enableChromium": true,
+    "enableZed": true,
+    "enableCava": true,
+    "postHook": "python3 /home/archmo/Projects/dotfiles/ghostty/.config/ghostty/caelestia-theme.py && python3 /home/archmo/Projects/dotfiles/spicetify/caelestia-spicetify-colours.py && /home/archmo/.spicetify/spicetify apply -n > /home/archmo/.local/state/caelestia/spicetify-apply.log 2>&1 && hyprctl dispatch 'hl.dsp.send_shortcut({ mods = \"CTRL SHIFT\", key = \"R\", window = \"class:^(Spotify)$\" })' >/dev/null 2>&1"
   },
   "paths": {
     "wallpapersDir": "~/Pictures/Wallpapers"
