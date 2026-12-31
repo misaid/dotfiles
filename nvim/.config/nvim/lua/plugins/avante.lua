@@ -33,6 +33,8 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "MunifTanjim/nui.nvim",
+    "ColinKennedy/mega.logging", -- required by mega.cmdparse
+    "ColinKennedy/mega.cmdparse", -- required by avante
     --- The below dependencies are optional,
     "nvim-mini/mini.pick", -- for file_selector provider mini.pick
     "nvim-telescope/telescope.nvim", -- for file_selector provider telescope
