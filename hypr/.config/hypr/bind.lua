@@ -22,11 +22,8 @@ hl.bind("SUPER + C", hl.dsp.exec_cmd("uwsm app -- kitty --class clipse -e clipse
 -- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 hl.bind(main_mod .. " + M", hl.dsp.exit())
 hl.bind(main_mod .. " + G", hl.dsp.exec_cmd("caelestia shell ipc lock lock"))
-hl.bind(
-	"SUPER + SHIFT + R",
-	hl.dsp.exec_cmd("caelestia shell restart")
-)
-hl.bind(main_mod .. " + X", hl.dsp.exec_cmd("grimblast copy area"))
+hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("uwsm -- app caelestia shell restart"))
+hl.bind(main_mod .. " + X", hl.dsp.exec_cmd("caelestia screenshot region -e"))
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd(home .. "/Scripts/caffeine.zsh"))
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd("zsh " .. home .. "/.config/hypr/bluetooth-toggle.zsh"))
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd(home .. "/Scripts/connect.zsh"))
